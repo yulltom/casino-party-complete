@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Casino Party — Friends (Sim)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎲 Casino Party — 친구용 시뮬레이션</h1>
+      <div id="status" class="status">오프라인 (Firebase 설정 필요)</div>
+    </header>
+
+    <main id="main">
+      <section id="lobby" class="card">
+        <h2>로비</h2>
+        <label>닉네임: <input id="nick" placeholder="닉네임 입력 (선택)"></label>
+        <div class="row">
+          <button id="createBtn">방 만들기</button>
+          <button id="refreshRooms">방 새로고침</button>
+        </div>
+        <h3>열린 방</h3>
+        <div id="rooms"></div>
+        <p class="muted">※ 이 사이트는 **실제 돈**과 연동되지 않는 시뮬레이션입니다.</p>
+      </section>
+
+      <section id="roomArea" class="card hidden">
+        <div class="roomHeader">
+          <h2 id="roomName"></h2>
+          <div><button id="leaveBtn">로비로</button></div>
+        </div>
+
+        <div class="grid">
+          <div class="card small">
+            <h3>플레이어 / 점수표</h3>
+            <ul id="playerList" class="playerList"></ul>
+          </div>
+
+          <div class="card small">
+            <h3>게임: 바카라 (간단)</h3>
+            <div class="row">
+              <input id="bet" type="number" placeholder="배팅(숫자)" min="1">
+              <select id="betOn">
+                <option value="player">Player</option>
+                <option value="banker">Banker</option>
+                <option value="tie">Tie</option>
+              </select>
+              <button id="playBaccarat">PLAY</button>
+            </div>
+            <div id="latestResult" class="muted"></div>
+          </div>
+
+          <div class="card chatCard">
+            <h3>채팅</h3>
+            <div id="chatBox" class="chatBox"></div>
+            <div class="row">
+              <input id="msg" placeholder="메시지 입력">
+              <button id="sendMsg">전송</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>방 로그</h3>
+          <div id="log" class="log"></div>
+        </div>
+      </section>
+
+      <section id="help" class="card">
+        <h3>설정 안내</h3>
+        <ol>
+          <li>Firebase 콘솔에서 프로젝트를 만들고 <strong>Realtime Database</strong>를 생성하세요.</li>
+          <li>앱 추가(웹) 후 보이는 <code>firebaseConfig</code> 객체를 <strong>app.js</strong>의 상단 <em>YOUR_FIREBASE_CONFIG</em> 부분에 붙여넣으세요.</li>
+          <li>로컬에서 확인: 그냥 브라우저에서 <code>index.html</code>을 열거나, GitHub 리포지토리에 업로드 후 Pages로 배포하세요.</li>
+        </ol>
+        <p class="muted">필요하면 여기 채팅으로 당신의 firebaseConfig를 붙여넣어 주세요. 제가 app.js로 바로 완성해드려요.</p>
+      </section>
+    </main>
+
+    <footer>
+      <small>법적 고지: 오락용 시뮬레이션입니다. 실제 금전 거래 기능 없음.</small>
+    </footer>
+  </div>
+
+  <!-- Firebase (compat) CDN - 사용자가 firebaseConfig를 app.js에 넣어야 함 -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
